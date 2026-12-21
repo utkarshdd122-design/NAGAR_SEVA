@@ -88,7 +88,7 @@ async function submitComplaint(event) {
   let photoPath=null;
   try {
     if (file) {
-      photoPath=`incoming/${id}/${crypto.randomUUID()}.${file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg'}`;
+    photoPath = `incoming/${crypto.randomUUID()}.${file.type === 'image/png' ? 'png' : file.type === 'image/webp' ? 'webp' : 'jpg'}`;
       const {error:uploadError}=await supabase.storage.from('complaint-evidence').upload(photoPath,file,{contentType:file.type,upsert:false});
       if (uploadError) throw uploadError;
     }
